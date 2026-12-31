@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="面向大一学生的计算思维与C++程序设计综合实践：猫语分析、最短路径规划、数字图像分析、手写数字识别。">
+    <title>计算实践实验室 · C++ 四个真实世界项目</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="top"><a class="brand" href="#home"><span
+                class="brand-mark">C<span>++</span></span><span>计算实践实验室<small>COMPUTATIONAL THINKING
+                    LAB</small></span></a>
+        <nav aria-label="主导航"><a href="#home">首页</a><a href="#foundation">共通基础</a><a href="#assessment">作业与验收</a></nav>
+        <span class="top-meta">大一 · C++ 程序设计</span>
+    </header>
+    <div class="shell">
+        <aside class="side">
+            <p class="side-title">学习路线</p><a href="#home" data-page="home"><span class="side-icon">⌂</span> 项目总览</a><a
+                href="#foundation" data-page="foundation"><span class="side-icon">◇</span> 开始前的基础</a>
+            <p class="side-title">四个真实世界项目</p><a href="#cat" data-page="cat"><span class="dot cat"></span> 猫语分析</a><a
+                href="#path" data-page="path"><span class="dot path"></span> 最短路径规划</a><a href="#image"
+                data-page="image"><span class="dot image"></span> 数字图像分析</a><a href="#digit" data-page="digit"><span
+                    class="dot digit"></span> 手写数字识别</a>
+            <p class="side-title">完成项目</p><a href="#assessment" data-page="assessment"><span class="side-icon">✓</span>
+                任务、报告与答辩</a><a href="#resources" data-page="resources"><span class="side-icon">↓</span> 数据与资源</a>
+            <div class="side-note"><strong>三人一组 · 四选一</strong>
+                <p>1–2 周完成一个完整项目。基本任务达成即有机会获得满分。</p>
+            </div>
+        </aside>
+        <main id="main" tabindex="-1">
+            <section class="page" id="home" data-title="项目总览">
+                <div class="hero">
+                    <div><span class="eyebrow">期末综合实践 / 2026</span>
+                        <h1>用 C++ 走进<br><em>真实世界</em></h1>
+                        <p>声音如何变成数字？地图如何变成路径？计算机如何看见图像、识别手写数字？四个项目，让已经学过的数组、循环和函数，变成解决真实问题的工具。</p>
+                        <div class="hero-actions"><a class="button primary" href="#foundation">从共通基础开始</a><a
+                                class="button secondary" href="#assessment">查看作业要求</a></div>
+                    </div>
+                    <div class="hero-visual" aria-label="四种数据表示">
+                        <div class="visual-cell"><canvas id="hero-wave" width="240" height="90"></canvas><span>声音
+                                <b>一维数组</b></span></div>
+                        <div class="visual-cell"><canvas id="hero-map" width="240" height="90"></canvas><span>空间
+                                <b>二维网格</b></span></div>
+                        <div class="visual-cell"><img src="assets/campus-photo.jpg" alt="真实建筑照片"><span>图像
+                                <b>像素矩阵</b></span></div>
+                        <div class="visual-cell"><canvas id="hero-digit" width="240" height="90"></canvas><span>数字
+                                <b>64维特征</b></span></div>
+                    </div>
+                </div>
+                <div class="stat-strip">
+                    <div><strong>4</strong><span>个候选项目</span></div>
+                    <div><strong>3 人</strong><span>每组</span></div>
+                    <div><strong>1–2 周</strong><span>实践周期</span></div>
+                    <div><strong>20%</strong><span>课程总评占比</span></div>
+                </div>
+                <section class="section">
+                    <div class="section-heading">
+                        <h2>选择你感兴趣的真实问题</h2>
+                        <p>每个项目都有原理讲解、数据格式、交互实验、实现提示与明确的满分验收标准。</p>
+                    </div>
+                    <div class="project-grid">
+                        <a class="project-card cat-card" href="#cat">
+                            <div class="card-graphic"><canvas id="card-wave" width="560"
+                                    height="175"></canvas><span>8,000 Hz · 真实录音</span></div>
+                            <div class="card-body"><span class="topic">声音信号 · 模式识别</span>
+                                <h3>猫语分析</h3>
+                                <p>能否从猫叫声的波形和统计特征，判断它是在梳毛、等待食物，还是独处？</p>
+                                <div class="chips"><span>一维数组</span><span>RMS / ZCR</span><span>KNN</span></div>
+                                <strong>开始学习</strong>
+                            </div>
+                        </a>
+                        <a class="project-card path-card" href="#path">
+                            <div class="card-graphic"><canvas id="card-map" width="560" height="175"></canvas><span>0 /
+                                    1 · 二维地图</span></div>
+                            <div class="card-body"><span class="topic">图搜索 · 机器人导航</span>
+                                <h3>最短路径规划</h3>
+                                <p>把校园、建筑或仓库抽象成网格，比较 BFS 和 A* 如何寻找最短路径。</p>
+                                <div class="chips"><span>二维数组</span><span>队列</span><span>启发式搜索</span></div>
+                                <strong>开始学习</strong>
+                            </div>
+                        </a>
+                        <a class="project-card image-card" href="#image">
+                            <div class="card-graphic photo"><img src="assets/campus-photo.jpg" alt="真实建筑照片"><span>PGM ·
+                                    灰度图像</span></div>
+                            <div class="card-body"><span class="topic">计算机视觉 · 图像处理</span>
+                                <h3>数字图像分析</h3>
+                                <p>从像素值出发，改变图像亮度、滤除噪声、寻找边缘，理解计算机如何“看”。</p>
+                                <div class="chips"><span>二维数组</span><span>直方图</span><span>滤波</span></div>
+                                <strong>开始学习</strong>
+                            </div>
+                        </a>
+                        <a class="project-card digit-card" href="#digit">
+                            <div class="card-graphic"><canvas id="card-digit" width="560" height="175"></canvas><span>8
+                                    × 8 · UCI 数字样本</span></div>
+                            <div class="card-body"><span class="topic">监督学习 · 人工智能</span>
+                                <h3>手写数字识别</h3>
+                                <p>用真实的手写数字数据集，通过距离计算和最近邻投票识别未见过的数字。</p>
+                                <div class="chips"><span>特征向量</span><span>距离</span><span>分类评价</span></div>
+                                <strong>开始学习</strong>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+                <section class="section">
+                    <h2>四个项目背后，是同一种计算思维</h2>
+                    <div class="process">
+                        <div><b>真实问题</b><small>观察、提出目标</small></div>
+                        <div><b>数据表示</b><small>选择数字与数组</small></div>
+                        <div><b>算法设计</b><small>分解、遍历、搜索</small></div>
+                        <div><b>验证分析</b><small>实验、解释局限</small></div>
+                    </div>
+                    <p class="lead">不要求学习深度神经网络，不要求图形界面。你要做的是独立理解并实现一个可运行、可解释、可验证的程序。</p>
+                </section>
+            </section>
+
+            <section class="page" id="foundation" data-title="共通基础" hidden>
+                <div class="chapter-head neutral"><span class="eyebrow">所有项目的起点</span>
+                    <h1>从现实问题到 C++ 程序</h1>
+                    <p>遇到陌生领域，不必先成为该领域专家。先理解输入、数据结构、输出与基本算法。</p>
+                </div>
+                <div class="toc"><a href="#foundation/abstraction">问题抽象</a><a href="#foundation/arrays">数组与文件</a><a
+                        href="#foundation/algorithms">算法与模块化</a><a href="#foundation/testing">测试与实验</a><a
+                        href="#foundation/ai">AI 辅助开发</a></div>
+                <article class="lesson" id="foundation-abstraction">
+                    <h2>什么是计算思维？</h2>
+                    <p>不是背诵一段代码，而是把现实问题变成计算机能够处理的问题。例如，一个校园有花坛、楼房、道路。路径规划时只需要保留“哪些位置可以走”，因此可以把它划成格子，用 0 和 1
+                        表示。这就是<strong>抽象</strong>：保留解决问题所需的信息，有意识地舍弃其他信息。</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>现实对象</th>
+                                <th>抽象表示</th>
+                                <th>我们要计算什么</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>一段声音</td>
+                                <td>audio[n]</td>
+                                <td>峰值、能量、类别</td>
+                            </tr>
+                            <tr>
+                                <td>一张地图</td>
+                                <td>map[r][c]</td>
+                                <td>最短路径及长度</td>
+                            </tr>
+                            <tr>
+                                <td>一张照片</td>
+                                <td>image[y][x]</td>
+                                <td>亮度、邻域、边缘</td>
+                            </tr>
+                            <tr>
+                                <td>手写数字</td>
+                                <td>sample[64]</td>
+                                <td>与已知样本的相似性</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="callout"><b>问题分解：</b>先明确输入、输出和限制，再将任务拆成读取数据、计算、显示或保存、测试及实验，最后集成。</div>
+                </article>
+                <article class="lesson" id="foundation-arrays">
+                    <h2>数组和文件：真实数据如何进入内存</h2>
+                    <p>真实数据通常保存在磁盘上，程序运行时将它们读进数组。数组元素位置从 0 开始；有效下标到 n−1。二维数组用行列坐标表示像素、格子或样本与特征。</p>
+                    <div class="two">
+                        <div>
+                            <h3>一维遍历</h3>
+                            <pre><code>double x[40000];
+int n = 0;
+double sum = 0;
+for (int i = 0; i &lt; n; ++i) {
+    sum += x[i];
+}</code></pre>
+                            <p>遍历 n 个元素一次，时间复杂度 O(n)。声明容量不代表有效数据长度。</p>
+                        </div>
+                        <div>
+                            <h3>二维遍历</h3>
+                            <pre><code>int image[512][512];
+for (int r = 0; r &lt; height; ++r)
+    for (int c = 0; c &lt; width; ++c)
+        // 处理 image[r][c]
+        ;</code></pre>
+                            <p>嵌套循环访问 H×W 个元素，注意行是高度，列是宽度。</p>
+                        </div>
+                    </div>
+                    <h3>文件操作与边界检查</h3>
+                    <pre><code>#include &lt;fstream&gt;
+using namespace std;
+ifstream fin("data.txt");
+if (!fin) { /* 报告打不开文件 */ }
+int n;
+if (!(fin &gt;&gt; n) || n &lt; 1 || n &gt; CAP) {
+    // 拒绝无效长度
+}
+for (int i = 0; i &lt; n; ++i) {
+    if (!(fin &gt;&gt; x[i])) {
+        // 文件截断：停止并报告
+    }
+}</code></pre>
+                    <p>以上为局部示意，需要在函数中补全错误处理。空文件、格式错误、数组越界都必须有明确处理。文本文件用空格或换行分隔数字；CSV 用逗号分隔字段，可以先读一行再拆分字段。</p>
+                    <div class="callout"><b>工程习惯：</b>大数组避免放在栈上造成溢出，可定义为全局静态数组；路径使用相对路径，输出目录要存在；不要把绝对 D 盘路径写死。</div>
+                </article>
+                <article class="lesson" id="foundation-algorithms">
+                    <h2>算法、函数与效率</h2>
+                    <p>函数是问题分解的具体形式。一个函数最好负责一种明确的操作：读入、计算距离、找到最小值、排序、保存。通过参数传递数组及其有效长度，通过返回值报告结果。</p>
+                    <pre><code>// 接口设计示意（不是完整程序）
+bool readData(const char* filename, double a[], int&amp; n);
+double calculateFeature(const double a[], int n);
+int findMinIndex(const double a[], int n);</code></pre>
+                    <p>所有项目的核心算法都可以用基础循环与数组完成，不需要 Eigen、OpenCV 或深度学习框架。查找最小值 O(n)，简单选择排序 O(n²)，逐像素处理
+                        O(HW)。当比较效率时，既记录实际时间，也要解释算法执行了多少次关键操作。</p>
+                    <h3>如何证明循环在工作？</h3>
+                    <p>考虑找最小值：每轮结束时，当前最小值必须是已经扫描过的部分中最小的元素。这种每轮都成立的性质叫循环不变量。先用手算数据验证，再检查空输入和相等值。</p>
+                </article>
+                <article class="lesson" id="foundation-testing">
+                    <h2>从小例子走向真实实验</h2>
+                    <div class="steps">
+                        <div><b>手算</b>
+                            <p>构造 4 个采样值、5×5 地图、3×3 像素或两个特征向量。</p>
+                        </div>
+                        <div><b>单模块验证</b>
+                            <p>写下预期值、实际值、通过与否，出现差异时定位函数。</p>
+                        </div>
+                        <div><b>真实数据实验</b>
+                            <p>控制参数和数据，比较不同方法，记录失败案例。</p>
+                        </div>
+                        <div><b>解释结果</b>
+                            <p>结论应来自实验；例如 A* 可能扩展更少节点但在数组扫描实现下不一定更快。</p>
+                        </div>
+                    </div>
+                    <p>对分类任务，准确率 = 预测正确的样本数 / 测试样本数。混淆矩阵的第 i 行第 j 列表示真实类别 i 被预测为类别 j
+                        的数量，主对角线是预测正确。准确率只是衡量工具之一，不是本项目满分门槛。</p>
+                </article>
+                <article class="lesson" id="foundation-ai">
+                    <h2>AI 可以帮助你，但理解必须属于你</h2>
+                    <p>允许但不强制使用
+                        AI。让它解释术语、提示边界情况、帮助定位错误，而不是一次性生成无法解释的完整代码。报告记录代表性问题、你如何修改、如何测试。答辩时每个人都应能解释自己负责的部分和关键数组、循环、算法。
+                    </p>
+                    <div class="callout"><b>推荐提问：</b>“为什么数组队列需要 head 和 tail？”“如何手算这个 3×3 均值？”“为什么训练数据和测试数据不能重复？”</div>
+                </article>
+                <div class="next"><a class="button primary" href="#home">选择一个项目</a><a href="#assessment">统一考核标准</a>
+                </div>
+            </section>
+
+            <section class="page project-page" id="cat" data-title="猫语分析" hidden>
+                <div class="chapter-head cat-head"><span class="eyebrow">项目 01 · 声学 / 信号处理 / 机器学习</span>
+                    <h1>猫语分析：计算机如何理解声音</h1>
+                    <p>从一段真实猫叫声出发，提取数字特征，再尝试识别录音情境，而不是翻译猫的语言。</p>
+                    <div class="chips"><span>一维数组</span><span>统计运算</span><span>KNN 分类</span></div>
+                </div>
+                <div class="toc"><a href="#cat/context">研究背景</a><a href="#cat/data">数据与格式</a><a
+                        href="#cat/lab">声音实验</a><a href="#cat/features">特征计算</a><a href="#cat/knn">分类算法</a><a
+                        href="#cat/requirements">项目任务</a></div>
+                <article class="lesson" id="cat-context">
+                    <h2>01 为什么声音可以被计算？</h2>
+                    <p>猫叫声是空气振动形成的声波。麦克风将声压的变化转换为电信号，模数转换器在固定的时间间隔测量它，得到一系列数字。每个数字表示这一时刻的振动幅度；声音的快慢变化、大小、持续时间都可能包含信息。
+                    </p>
+                    <p>本项目涉及声学、数字信号处理（DSP）、动物行为研究和机器学习。我们不试图诊断动物情绪或证明猫具有某种语言。标签来自录音时的真实场景，不代表猫叫声的准确“语义”。</p>
+                    <div class="diagram">
+                        <div><b>声压</b><span>连续变化</span></div>
+                        <div><b>采样</b><span>每秒 8,000 次</span></div>
+                        <div><b>量化</b><span>16 位 PCM</span></div>
+                        <div><b>数组</b><span>double audio[n]</span></div>
+                    </div>
+                </article>
+                <article class="lesson" id="cat-data">
+                    <h2>02 真实数据：CatMeows</h2>
+                    <p>这是一套研究猫叫声与录音情境的公开数据集。教师已有数据的统计报告核查了 440 段录音、21 只猫，采样率均为 8000 Hz，单声道 16 位
+                        PCM。文件名的首字母是情境标签，第二字段是猫个体编号。</p>
+                    <div class="bars">
+                        <div><span> B · 主人梳毛</span><i style="--w:28.86%"></i><b>127</b></div>
+                        <div><span> F · 等待喂食</span><i style="--w:20.91%"></i><b>92</b></div>
+                        <div><span> I · 陌生环境独处</span><i style="--w:50.23%"></i><b>221</b></div>
+                    </div>
+                    <p><a href="https://zenodo.org/records/4008297" target="_blank" rel="noopener">CatMeows
+                            官方数据集（Zenodo）</a> · 文件名示例 <code>B_ANI01_MC_FN_SIM01_101.wav</code>：B 为梳毛，ANI01
+                        为猫编号，其余字段包括品种、性别/绝育、主人编号与录音序号。</p>
+                    <h3>为什么不直接读 WAV？</h3>
+                    <p>WAV 是二进制容器格式，RIFF 内部有 fmt、data 等子块；这批音频中部分文件还有 PAD 等额外子块，不能固定跳过 44 字节。允许使用教师提供的转换工具；本作业关注 C++
+                        对采样数据的处理。将有符号 PCM16 整数除以 32768.0，变为约 −1 到 1 的浮点振幅。</p>
+                    <div class="two">
+                        <div>
+                            <h3>AudioTXT 格式</h3>
+                            <pre><code>8000
+18252
+0
+0
+...
+-0.023864746...
+...</code></pre>
+                            <p>第一行采样率 fs；第二行采样数 N；后面正好 N 个浮点数。</p>
+                        </div>
+                        <div>
+                            <h3>理解采样率</h3>
+                            <p>8 kHz = 每秒 8000 次测量。每两个相邻采样点相隔 1/8000 秒 = 0.125 毫秒。</p>
+                            <p>本例时长 18252 / 8000 = <b>2.2815 秒</b>。这是整段录音时长，包含背景；不是猫实际发声的净时长。</p><a
+                                class="button secondary" href="assets/cat_sample.txt" download>下载真实采样 TXT</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="lesson lab" id="cat-lab"><span class="lab-label">动手实验 · 真实录音</span>
+                    <h2>03 听声音，观察波形</h2>
+                    <p>以下为教师提供的 B_ANI01_MC_FN_SIM01_101 真实采样。可选择时间范围，观察原始波形和该选段统计量。</p><audio controls preload="none"
+                        src="assets/cat_sample.wav">浏览器不支持音频播放。</audio>
+                    <div class="canvas-wrap"><canvas id="audio-wave" width="900" height="250"
+                            aria-label="真实录音波形图"></canvas></div>
+                    <div class="controls"><label>选段起点 <output id="wave-start-out">0.00 s</output><input id="wave-start"
+                                type="range" min="0" max="2.18" step=".01" value="0"></label><label>选段终点 <output
+                                id="wave-end-out">2.28 s</output><input id="wave-end" type="range" min=".1" max="2.2815"
+                                step=".01" value="2.28"></label><button id="wave-reset"
+                            class="button secondary">整段录音</button></div>
+                    <div id="wave-metrics" class="metric-grid" aria-live="polite"></div>
+                    <p class="caption">波形为真实采样绘制；WAV 从教师提供的归一化采样值重建。振幅是相对数值，不是分贝。选段的 ZCR 会受背景噪声影响。</p>
+                </article>
+                <article class="lesson" id="cat-features">
+                    <h2>04 特征提取：把几万数变成五个数</h2>
+                    <p>录音长短不同，直接逐一比较数组很困难。<strong>特征</strong>是从原始数据计算出的、可以描述某一方面性质的数字。用以下五种全段时域特征，把不同长度的声音变成相同长度的向量。</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>特征</th>
+                                <th>基本公式</th>
+                                <th>实际含义</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>片段时长</td>
+                                <td>N / fs</td>
+                                <td>录音有多长（秒）</td>
+                            </tr>
+                            <tr>
+                                <td>Peak 峰值</td>
+                                <td>max |x[i]|</td>
+                                <td>最大的绝对振幅</td>
+                            </tr>
+                            <tr>
+                                <td>MeanAbs</td>
+                                <td>Σ |x[i]| / N</td>
+                                <td>整体振动强弱的粗略描述</td>
+                            </tr>
+                            <tr>
+                                <td>RMS 均方根</td>
+                                <td>√(Σ x[i]² / N)</td>
+                                <td>能量强弱的相关指标，较强调大幅值</td>
+                            </tr>
+                            <tr>
+                                <td>ZCR 过零率</td>
+                                <td>符号变化次数 / (N−1)</td>
+                                <td>波形符号变化的频繁程度（不是精确音高）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h3>手算一遍</h3>
+                    <p>采样数组 [−0.2, 0.2, −0.1, 0.1]：Peak = 0.2；MeanAbs = (0.2+0.2+0.1+0.1)/4 = 0.15；RMS =
+                        √((0.04+0.04+0.01+0.01)/4) ≈ 0.158114；有 3 次符号变化，ZCR = 3/3 = 1。规定 0 视为非负，N 小于 2 时 ZCR = 0。</p>
+                    <div class="mini-lab"><label for="toy-audio">输入少量采样值（空格或逗号分隔，范围 −1 至 1）</label>
+                        <div class="inline"><input id="toy-audio" value="-0.2, 0.2, -0.1, 0.1"><button
+                                class="button primary" id="toy-calc">计算</button></div>
+                        <div id="toy-result" aria-live="polite"></div>
+                    </div>
+                    <h3>怎样用 C++ 算？</h3>
+                    <pre><code>double peak = 0, sumAbs = 0, sumSq = 0;
+for (int i = 0; i &lt; n; ++i) {
+    double v = abs(audio[i]);
+    if (v &gt; peak) peak = v;
+    sumAbs += v;
+    sumSq += audio[i] * audio[i];
+}
+// 处理 n == 0；再求平均值与 RMS
+// 比较 audio[i-1] 和 audio[i] 的符号得到 ZCR</code></pre>
+                    <p>用 <code>features[440][5]</code> 存储提取结果；另一数组存文件名、猫编号与标签。输出 CSV 一行一个样本，例如
+                        <code>filename,cat_id,label,duration,peak,mean_abs,rms,zcr</code>。批量处理最好依据清单，避免依赖特殊文件系统接口。</p>
+                </article>
+                <article class="lesson" id="cat-knn">
+                    <h2>05 如何根据五个特征分类？</h2>
+                    <p>这是监督学习：已知训练样本的录音情境（标签），新样本只有特征。K 最近邻（KNN）假设相似特征的样本倾向于同类，找到距离最近的 K 个样本，用多数投票预测。</p>
+                    <div class="callout"><b>为何必须标准化？</b>时长单位是秒，其他特征无量纲，尺度不同会影响距离。每一列仅使用训练集计算均值 μ 与总体标准差 σ；训练、测试都用
+                        z=(x−μ)/σ，若 σ=0 则该维设 0。绝不能用测试集统计量拟合。</div>
+                    <ol class="numbered">
+                        <li>按猫编号分离训练组、测试组，同一只猫不可以跨组。打印两组猫数和三类样本数。</li>
+                        <li>计算训练集每维均值与标准差，标准化全部特征。</li>
+                        <li>对每个测试样本，遍历训练样本，计算五维平方欧氏距离 Σ(zj−tj)²。</li>
+                        <li>找出三个距离最小的样本，计票，平局在票数并列的类别中选最近邻所属类别。</li>
+                        <li>记录预测，计算准确率和 3×3 混淆矩阵，比较训练集多数类别基准。</li>
+                    </ol>
+                    <p>若同一只猫的声音既在训练集又在测试集，模型可能只是记住了这只猫的特点，产生数据泄漏。真实场景数量不平衡，始终预测训练集多数类也可能取得看似不错的结果，所以需要比较基准和每一类结果。可到 <a
+                            href="#digit/lab">手写数字的 KNN 可视化</a> 体验最近邻投票。</p>
+                    <h3>如果进一步学习</h3>
+                    <p>声音还可以分成短帧，观察随时间变化的 RMS。频域分析（DFT/FFT）把信号在不同频率上的成分分解出来，声谱图展示时间与频率的变化。它们都是拓展，并非基本要求。</p>
+                </article>
+                <article class="lesson task" id="cat-requirements">
+                    <h2>06 你们要完成的任务</h2>
+                    <div class="checklist" data-checkgroup="cat"><label><input type="checkbox">TXT 读取校验、时长计算（5
+                            分）</label><label><input type="checkbox">自行实现五种时域特征（10 分）</label><label><input
+                                type="checkbox">批量生成带猫编号和标签的 CSV（5 分）</label><label><input type="checkbox">训练集标准化及 K=3
+                            最近邻（10 分）</label><label><input type="checkbox">按猫分组，输出准确率及 3×3 混淆矩阵（5
+                            分）</label><label><input type="checkbox">手算验证特征；三类各选至少一段真实声音比较</label><label><input
+                                type="checkbox">独立测试集比较 KNN 和训练集多数类别基准，解释局限</label></div>
+                    <p>前五项是核心功能 35 分；实验与报告按统一评分。无需达到指定准确率。可拓展分帧、频域特征、K 值比较及自录音。</p><a class="button primary"
+                        href="#assessment">查看统一满分标准</a>
+                </article>
+            </section>
+            <section class="page project-page" id="path" data-title="最短路径规划" hidden>
+                <div class="chapter-head path-head"><span class="eyebrow">项目 02 · 交通 / 图论 / 机器人导航</span>
+                    <h1>最短路径规划：计算机如何寻找目标</h1>
+                    <p>把真实空间离散成网格，让计算机找到避开障碍物的最短路线，并比较 BFS 和 A*。</p>
+                    <div class="chips"><span>二维数组</span><span>数组队列</span><span>图搜索</span></div>
+                </div>
+                <div class="toc"><a href="#path/context">建模</a><a href="#path/data">地图格式</a><a
+                        href="#path/bfs">BFS</a><a href="#path/astar">A*</a><a href="#path/lab">交互寻路</a><a
+                        href="#path/requirements">任务验收</a></div>
+                <article class="lesson" id="path-context">
+                    <h2>01 从真实空间到网格</h2>
+                    <p>地图导航、无人车、仓库机器人、游戏角色移动都涉及路径搜索。现实中的道路会有长度、转弯、坡度、拥堵、动态障碍。本作业先研究简化的静态空间：将区域划成方格，0 表示可通行，1
+                        表示障碍，四方向移动，一步代价为 1。</p>
+                    <p>真实场景需要自行选择一张校园、教学楼、宿舍楼或仓库平面图，将建筑、墙体、花坛等变成不可通行格，将道路或走廊变成可通行格。报告说明比例、格子大小、转换规则，以及忽略了什么。</p>
+                    <div class="callout"><b>不是寻找直线距离。</b>最短路径是满足移动规则并避开障碍的最少步数。对角线移动在基本任务中不允许。</div>
+                    <h3>图论中的语言</h3>
+                    <p>每个可通行格是一个顶点（node），两个相邻且都可通行的格子之间有一条边（edge）。路径是从起点到终点的一系列顶点；路径长度是移动边数，因此同一起终点长度为 0。</p>
+                </article>
+                <article class="lesson" id="path-data">
+                    <h2>02 地图文件与二维数组</h2>
+                    <div class="two">
+                        <div>
+                            <h3>示例 map.txt</h3>
+                            <pre><code>4 5
+0 0 0 1 0
+1 1 0 1 0
+0 0 0 0 0
+0 1 1 0 0</code></pre>
+                            <p>第一行是行数、列数，随后 4 行，每行 5 个 0/1 数字。起点 S=(0,0)，终点 E=(3,4)，最短长度为 7。</p>
+                        </div>
+                        <div>
+                            <h3>C++ 数据表示</h3>
+                            <pre><code>int map[40][40];
+int dist[40][40];
+bool visited[40][40];
+int parentR[40][40];
+int parentC[40][40];</code></pre>
+                            <p>数组存储地图、到达距离、访问状态及前驱。起终点坐标采用从 0 开始的行列编号。</p>
+                        </div>
+                    </div>
+                    <p>生成地图可以用键盘录入、按规则生成、随机设置障碍三者之一；保存成文本、重新读入并显示。检查行列范围、元素是否为
+                        0/1、起终点在范围内且不是墙，错误时给出提示。随机地图有可能不可达，应允许这个结果。</p>
+                    <h3>如何访问上下左右？</h3>
+                    <pre><code>int dr[4] = {-1, 1, 0, 0};
+int dc[4] = {0, 0, -1, 1};
+// 对当前格 (r,c)，每次构造一个邻格
+for (int k = 0; k &lt; 4; ++k) {
+    int nr = r + dr[k], nc = c + dc[k];
+    // 先判断边界，后访问 map[nr][nc]
+}</code></pre>
+                </article>
+                <article class="lesson" id="path-bfs">
+                    <h2>03 BFS：像水波一样逐层扩散</h2>
+                    <p>广度优先搜索（Breadth-First Search）先查看所有距起点一步的格子，再查看两步的格子，依次扩大。所有边代价相同的情况下，首次到达某个格子的步数就是最少步数。</p>
+                    <div class="two">
+                        <div>
+                            <h3>FIFO 队列</h3>
+                            <div class="queue-demo"><i>(0,1)</i><i>(1,0)</i><i>(0,2)</i><span>先进入先离开</span></div>
+                            <p>用两个整数数组分别存行、列，head 指向待取出元素，tail 指向下一空位。入队后 tail++，出队后 head++。容量至少 H×W，因为每个格子最多入队一次。</p>
+                        </div>
+                        <div>
+                            <h3>算法步骤</h3>
+                            <ol>
+                                <li>起点距离 0、设置访问标记、入队。</li>
+                                <li>队列非空时取出队首。</li>
+                                <li>检查四个邻格，未访问可通行则记录 dist+1、前驱、标记并入队。</li>
+                                <li>取出终点则结束；队列空仍未找到则不可达。</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <p>标记要在<strong>入队时</strong>就做，防止同一节点被多个邻居重复加入。每个格最多扩展一次，每格仅检查四邻居，网格上时间 O(HW)，空间 O(HW)。</p>
+                    <h3>为什么需要前驱？</h3>
+                    <p>找到终点只知道距离，不知道具体经过了哪些格子。每次首次到达邻格时把当前格保存为它的前驱。找到终点后，沿前驱向起点倒走，再把序列反转，即得到正向路径。</p>
+                </article>
+                <article class="lesson" id="path-astar">
+                    <h2>04 A*：有方向的搜索</h2>
+                    <p>BFS 不关心终点在哪个方向。有时它会探索大量与目标无关的位置。A*（A-star）在已走距离的基础上，引入对剩余距离的乐观估计，优先探索更可能接近目标的位置。</p>
+                    <div class="formula"><span>f(n)</span> = <span class="blue">g(n)</span> + <span
+                            class="green">h(n)</span></div>
+                    <div class="three">
+                        <div><b>g(n)</b>
+                            <p>从起点到当前节点的已知最小代价。</p>
+                        </div>
+                        <div><b>h(n)</b>
+                            <p>到终点的估计剩余距离。四方向单位代价采用曼哈顿距离。</p>
+                        </div>
+                        <div><b>f(n)</b>
+                            <p>预计经过当前节点到达终点的总代价。</p>
+                        </div>
+                    </div>
+                    <p>曼哈顿距离 h=|r−rE|+|c−cE|。从 (1,2) 到 (4,6)，h=3+4=7。不考虑障碍，7 步可以到达；障碍只会让实际路径更长或不可达，因此 h
+                        不高估真实剩余距离。在本项目规则下它是一致启发式，A* 选出终点时得到最短路径。</p>
+                    <h3>不用优先队列也能实现</h3>
+                    <ol class="numbered">
+                        <li>初始化 g 为很大值、open/closed 为 false。起点 g=0，加入 open。</li>
+                        <li>遍历所有 open 格，找 f 最小的格，取出并设 closed。若它为终点，回溯。</li>
+                        <li>遍历合法邻格，计算 tentativeG = g[current]+1。如果比该格已有 g 更小，则更新 g 和前驱，加入 open（本项目一致启发式可跳过 closed）。</li>
+                        <li>open 为空时仍未找到终点，报告不可达。</li>
+                    </ol>
+                    <p>g 值必须能够更新，不能像 BFS 一样只在第一次发现时永远固定。基础版每次扫描 H×W 个格查找最小 f，最坏 O((HW)²)，因此其扩展节点数可能较少，但实际运行时间不一定比 BFS
+                        短。堆/优先队列只是拓展。</p>
+                    <details>
+                        <summary>补充：Dijkstra 与 A* 的联系</summary>
+                        <p>当所有边代价非负但不相同，BFS 不再保证最小总代价，Dijkstra 按当前最小 g 扩展。A* 在 Dijkstra 的基础上加启发式 h；h=0 时 A* 就按照 g
+                            搜索。本项目无权网格仍能体现搜索策略差异。</p>
+                    </details>
+                </article>
+                <article class="lesson lab" id="path-lab"><span class="lab-label">动手实验 · 地图生成与搜索</span>
+                    <h2>05 自己规划一条最短路径</h2>
+                    <p>点击格子修改障碍、起点或终点。运行两种算法，看它们如何扩展节点，并比较最短长度；可以把你设计的地图导出为作业规定的 TXT 格式。</p>
+                    <div class="controls"><label>编辑方式<select id="edit-mode">
+                                <option value="wall">设置 / 清除障碍</option>
+                                <option value="start">设置起点</option>
+                                <option value="end">设置终点</option>
+                            </select></label><label>地图示例<select id="map-preset">
+                                <option value="default">有障碍的走廊</option>
+                                <option value="open">空地图</option>
+                                <option value="blocked">不可达地图</option>
+                                <option value="random">随机障碍</option>
+                            </select></label><button class="button secondary" id="map-reset">载入地图</button></div>
+                    <div class="map-legend"><span><i class="legend-start"></i>起点 S</span><span><i
+                                class="legend-end"></i>终点 E</span><span><i class="legend-wall"></i>障碍 1</span><span><i
+                                class="legend-seen"></i>已扩展</span><span><i class="legend-route"></i>路径</span></div>
+                    <div class="map-grid" id="map-grid" role="group" aria-label="互动地图"></div>
+                    <div class="inline actions"><button class="button primary" id="bfs-run">运行 BFS</button><button
+                            class="button primary" id="astar-run">运行 A*</button><button class="button secondary"
+                            id="compare-run">对比 BFS 与 A*</button><button class="button secondary"
+                            id="clear-search">清除搜索</button><button class="button secondary"
+                            id="map-export">下载地图</button></div>
+                    <div class="controls"><label>搜索播放进度 <output id="path-step-out">0 / 0</output><input id="path-step"
+                                type="range" min="0" max="0" value="0"></label></div>
+                    <div id="path-status" aria-live="polite"></div>
+                    <div id="path-compare"></div>
+                    <p class="caption">教学网格为示意，不是实际校园测绘数据；节点数统计包含被取出并扩展的终点。浏览器耗时仅作交互演示，不替代 C++ 实验。</p>
+                </article>
+                <article class="lesson task" id="path-requirements">
+                    <h2>06 项目任务与验收</h2>
+                    <div class="checklist" data-checkgroup="path"><label><input type="checkbox">至少一种生成地图方式，保存、读取、显示地图（8
+                            分）</label><label><input type="checkbox">输入并检查起终点、地图合法性（4 分）</label><label><input
+                                type="checkbox">用数组队列、访问标记、距离与前驱实现 BFS（10 分）</label><label><input
+                                type="checkbox">实现数组扫描版 A*，计算 g、h、f（10 分）</label><label><input
+                                type="checkbox">回溯输出路径、长度、扩展节点数、时间（3 分）</label><label><input
+                                type="checkbox">验证已知最短路径、同一起终点、不可达、非法坐标</label><label><input
+                                type="checkbox">至少一张实际场景简化地图；至少三张不同地图比较两算法</label></div>
+                    <p>两算法最短长度在可达地图上应一致。自主探索：Dijkstra、八方向、加权地图、优先队列、动态障碍物或动画。</p><a class="button primary"
+                        href="#assessment">查看统一满分标准</a>
+                </article>
+            </section>
+
+            <section class="page project-page" id="image" data-title="数字图像分析" hidden>
+                <div class="chapter-head image-head"><span class="eyebrow">项目 03 · 计算机视觉 / 数字图像处理</span>
+                    <h1>数字图像分析：计算机如何看见世界</h1>
+                    <p>图像其实是一组数字。只使用二维数组和循环，完成亮度变换、灰度统计、二值化、滤波和边缘检测。</p>
+                    <div class="chips"><span>二维数组</span><span>邻域运算</span><span>图像处理</span></div>
+                </div>
+                <div class="toc"><a href="#image/context">像素与灰度</a><a href="#image/data">PGM 文件</a><a
+                        href="#image/algorithm">算法原理</a><a href="#image/lab">图像实验</a><a
+                        href="#image/requirements">任务验收</a></div>
+                <article class="lesson" id="image-context">
+                    <h2>01 什么是像素？</h2>
+                    <p>数码相机的传感器将光转换为数字信号。图像是一个规则网格，每个小方格称为像素（pixel）。彩色图像通常由红、绿、蓝三个通道表示；灰度图像只用一个通道表示亮度，常见范围为 0–255，0
+                        最暗、255 最亮。</p>
+                    <div class="pixel-explain">
+                        <div><img src="assets/campus-photo.jpg" alt="建筑真实彩色照片"><span>真实彩色照片</span></div>
+                        <div><canvas id="gray-preview" width="240" height="160"></canvas><span>灰度：每个像素一个数</span></div>
+                        <div><canvas id="zoom-preview" width="200" height="160"></canvas><span>局部像素放大</span></div>
+                    </div>
+                    <p>图像处理是计算机视觉的一项基础技术。路面裂缝检测、医学影像、工业缺陷检测、文档识别等都可能先进行灰度处理或降噪，但这些领域真实任务通常复杂得多。这里研究可解释的基础图像算法，不要求实现专用检测系统。
+                    </p>
+                </article>
+                <article class="lesson" id="image-data">
+                    <h2>02 为什么用 PGM，不用 BMP 或 JPEG？</h2>
+                    <p>BMP 涉及二进制头、行填充等细节，JPEG 还包含压缩过程。PGM（Portable Graymap）是简单的灰度图像格式。P2 版本用文本保存像素，直接用 C++
+                        文件流就能读取，不需要第三方库。</p>
+                    <div class="two">
+                        <div>
+                            <h3>大小为 4×3 的 P2 图像</h3>
+                            <pre><code>P2
+4 3
+255
+0 85 170 255
+50 110 180 230
+0 85 170 255</code></pre>
+                            <p>宽度 4、高度 3，共 12 个灰度值。第三行是最大灰度值。PGM 还允许以 # 开头的注释，基础任务可统一使用无注释 P2、max=255。注意宽在前、高在后。</p>
+                        </div>
+                        <div>
+                            <h3>对应像素矩阵</h3>
+                            <div class="pixel-table" id="pgm-table"></div>
+                            <p>像素 I(r,c) 对应数组 image[r][c]。读入时每行循环 width 次，总共 height 行。</p><a class="button secondary"
+                                href="assets/photo.pgm" download>下载真实照片 PGM</a>
+                        </div>
+                    </div>
+                    <pre><code>int image[512][512];
+int result[512][512];
+// 读取标识 P2，width，height，maxVal
+// 检查宽高、最大灰度、每个数的范围
+// 逐行读 image[r][c]，写出 P2 文件</code></pre>
+                    <p>使用 IrfanView 等支持 PGM 的查看器打开结果；转换真实照片时可先使用图像工具缩小，再转灰度、另存为 P2。浏览器通常不直接显示 PGM，所以本网站用 Canvas
+                        画出像素结果。可以通过网站下载处理后的 PGM 检查你的 C++ 输出。</p>
+                </article>
+                <article class="lesson" id="image-algorithm">
+                    <h2>03 五种基本运算</h2>
+                    <h3>亮度与反色：逐像素变换</h3>
+                    <p>亮度调整：I′=clamp(I+Δ,0,255)。例如 240 加 40 应截断为 255，而不是 280。反色：I′=255−I，黑变白，白变黑。双层循环逐个像素处理即可。</p>
+                    <h3>直方图：统计灰度出现多少次</h3>
+                    <p>用 <code>int hist[256] = &#123;0&#125;;</code> 记录每种亮度的次数。遍历每个像素执行
+                        <code>hist[image[r][c]]++;</code>。频数总和应等于 W×H；直方图能显示整体明暗，但不知道像素的位置。</p>
+                    <h3>二值化：把 256 个等级变成黑白</h3>
+                    <p>给定阈值 T，如果 I≥T 输出 255，否则输出 0。阈值越高，白色像素通常越少。适合对亮暗差异较大的区域做简化；真实照片不同光照下同一阈值可能表现差。</p>
+                    <h3>均值滤波：利用邻域抑制噪声</h3>
+                    <p>每个内部像素取包含自身的 3×3 邻域的九个灰度值平均数，取整。边界没有完整邻域，规定保留原像素。用独立结果数组，不能在读原图的同时改写它，否则之后读到的是已修改的像素。</p>
+                    <div class="two">
+                        <div class="neighborhood">
+                            <div>10</div>
+                            <div>10</div>
+                            <div>10</div>
+                            <div>10</div>
+                            <div class="highlight">250</div>
+                            <div>10</div>
+                            <div>10</div>
+                            <div>10</div>
+                            <div>10</div>
+                        </div>
+                        <div><b>噪声点示例</b>
+                            <p>中心亮度 250，周围都是 10。新中心值=(8×10+250)/9，取整为 36。尖锐的噪声被减弱；真实物体的细小边缘也会模糊。</p>
+                        </div>
+                    </div>
+                    <pre><code>// 内部像素，边界先复制原值
+int sum = 0;
+for (int dr = -1; dr &lt;= 1; ++dr)
+    for (int dc = -1; dc &lt;= 1; ++dc)
+        sum += image[r + dr][c + dc];
+result[r][c] = sum / 9;</code></pre>
+                    <h3>简单差分边缘：寻找灰度变化</h3>
+                    <p>边缘通常对应邻近像素亮度剧变。对内部像素比较左右与上下：</p>
+                    <div class="formula small">Gx = I(r,c+1) − I(r,c−1)<br>Gy = I(r+1,c) − I(r−1,c)<br>E = min(255, |Gx|
+                        + |Gy|)</div>
+                    <p>例如左像素 20、右像素 220，Gx=200；上 100、下 120，Gy=20；E=220，变化较明显。边界置 0。该方法可能把噪声也当作边缘，所以可以对比先滤波再边缘检测。进一步学习的
+                        Sobel 是带权差分，属于拓展任务。</p>
+                </article>
+                <article class="lesson lab" id="image-lab"><span class="lab-label">动手实验 · 真实照片与合成测试图</span>
+                    <h2>04 实时观察图像算法</h2>
+                    <p>每次都从所选原图计算结果，调整阈值或亮度，比较直方图和黑白像素占比。</p>
+                    <div class="controls"><label>图像<select id="image-source">
+                                <option value="photo">真实建筑照片 (240×160)</option>
+                                <option value="noise">合成椒盐噪声图 (64×64)</option>
+                                <option value="edge">阶跃边缘测试图 (6×5)</option>
+                            </select></label><label>操作<select id="image-op">
+                                <option value="threshold">二值化</option>
+                                <option value="bright">亮度调整</option>
+                                <option value="invert">反色</option>
+                                <option value="blur">3×3 均值滤波</option>
+                                <option value="edge">简单差分边缘</option>
+                            </select></label><label id="img-range-label">阈值 <output
+                                id="img-param-out">128</output><input type="range" id="img-param" min="0" max="255"
+                                value="128"></label></div>
+                    <div class="image-compare">
+                        <div><b>原始灰度图</b><canvas id="image-original" width="240" height="160"></canvas></div>
+                        <div><b>处理结果</b><canvas id="image-result" width="240" height="160"></canvas></div>
+                    </div>
+                    <div class="metric-grid" id="image-metrics" aria-live="polite"></div>
+                    <div class="canvas-wrap"><canvas id="hist-canvas" width="900" height="180"
+                            aria-label="图像灰度直方图"></canvas></div>
+                    <div class="inline"><span class="label-key"><i style="background:#a2b0bb"></i> 原图</span><span
+                            class="label-key"><i style="background:#b76b34"></i> 结果</span><button id="image-download"
+                            class="button secondary">下载处理结果 PGM</button></div>
+                    <p class="caption">真实照片来源 danielbuechele，CC BY 2.0，经缩放并转换为灰度；合成图用于算法校验，不是现实照片。</p>
+                </article>
+                <article class="lesson task" id="image-requirements">
+                    <h2>05 项目任务与验收</h2>
+                    <div class="checklist" data-checkgroup="image"><label><input type="checkbox">读取并保存 PGM P2、检查像素与尺寸（7
+                            分）</label><label><input type="checkbox">亮度调整、反色（6 分）</label><label><input
+                                type="checkbox">256 灰度频数、输入阈值二值化、黑白比例（8 分）</label><label><input type="checkbox">3×3
+                            均值滤波、边界保留原图（7 分）</label><label><input type="checkbox">差分边缘检测，强度截断，边界为 0（7
+                            分）</label><label><input type="checkbox">小像素矩阵手算验证；至少两张真实照片保存处理结果</label><label><input
+                                type="checkbox">至少三个阈值的比例比较；对比滤波前后及边缘图并分析</label></div>
+                    <p>自主探索：中值滤波、Gaussian、Sobel、直方图均衡、道路裂缝检测、彩色图像。基础任务无需安装 OpenCV。</p><a class="button primary"
+                        href="#assessment">查看统一满分标准</a>
+                </article>
+            </section>
+            <section class="page project-page" id="digit" data-title="手写数字识别" hidden>
+                <div class="chapter-head digit-head"><span class="eyebrow">项目 04 · 机器学习 / 模式识别 / 人工智能</span>
+                    <h1>手写数字识别：第一次机器学习实践</h1>
+                    <p>同一个数字有许多写法。利用真实样本、距离计算和最近邻投票预测新数字的类别。</p>
+                    <div class="chips"><span>二维样本数组</span><span>欧氏距离</span><span>KNN</span></div>
+                </div>
+                <div class="toc"><a href="#digit/context">机器学习</a><a href="#digit/data">真实数据</a><a
+                        href="#digit/distance">距离</a><a href="#digit/knn">KNN 原理</a><a href="#digit/lab">识别实验</a><a
+                        href="#digit/eval">评价</a><a href="#digit/requirements">任务验收</a></div>
+                <article class="lesson" id="digit-context">
+                    <h2>01 什么是机器学习？</h2>
+                    <p>传统规则程序由程序员明确写出判断逻辑：比如某些像素亮，就认为是
+                        1。但人的书写习惯不同，“1”可能有不同形状，“3”有时像“8”。设计覆盖所有写法的规则很困难。机器学习从历史样本及其标签中学习或利用规律，对新样本做出预测。</p>
+                    <div class="diagram">
+                        <div><b>训练样本</b><span>特征 + 已知标签</span></div>
+                        <div><b>分类方法</b><span>距离、最近邻</span></div>
+                        <div><b>未知样本</b><span>只有特征</span></div>
+                        <div><b>预测结果</b><span>0–9 中的一个类别</span></div>
+                    </div>
+                    <p>这属于监督学习中的多分类问题。分类是预测离散类别（数字、录音情境）；回归是预测连续数值（气温、房价等）。KNN
+                        是一种基于实例的分类方法，不需要神经网络，也没有复杂的梯度训练；“学习”主要体现为保存训练样本、规定距离度量、选择 K 等参数。</p>
+                </article>
+                <article class="lesson" id="digit-data">
+                    <h2>02 数据集：UCI 手写数字识别</h2>
+                    <p>使用 <a href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+                            target="_blank" rel="noopener">UCI Optical Recognition of Handwritten Digits</a>。原数据用 32×32
+                        的二值图像，每个 4×4 小块统计有墨迹的像素数，得到 8×8 的矩阵（64 个数，每个 0–16）。标签是最后一个数字 0–9。与 MNIST 的 28×28
+                        灰度像素不同，本数据更小，适合入门。</p>
+                    <div class="two">
+                        <div>
+                            <h3>一张真实手写样本</h3><canvas id="digit-intro" width="240" height="240"
+                                class="digit-large"></canvas>
+                            <p class="caption" id="digit-intro-caption"></p>
+                        </div>
+                        <div>
+                            <h3>展开成特征向量</h3>
+                            <div id="digit-values" class="pixel-table compact"></div>
+                            <p>按行展开：第 0 行 8 个数据，再第 1 行 8 个……总共 64 个。矩阵与向量是同一个样本的不同表示。</p>
+                        </div>
+                    </div>
+                    <h3>文件与 C++ 读取</h3>
+                    <p>UCI 的 optdigits.tra 是训练数据，optdigits.tes 是独立测试数据。一行 65 个整数，以逗号分隔：前 64 个是特征，第 65 个为标签。读取时检查每行恰好 65
+                        个数、特征范围、标签范围。保留原测试集，不用于调参。</p>
+                    <pre><code>int trainData[MAX_TRAIN][64];
+int trainLabel[MAX_TRAIN];
+// 逐行读取 CSV，将逗号替换为分隔空格
+// 使用 stringstream 读整数
+// 读前 64 个特征、再读一个标签</code></pre>
+                    <p>网站的演示数据为 sklearn 本地所附 UCI 光学手写数字测试集子集（150 个参考样本、30
+                        个不同查询样本）。它只用于观察算法，不是作业的正式训练/测试划分，也不能用来作为正式准确率评价。正式实验须下载 UCI 原始训练与测试文件。</p><a
+                        class="button secondary" href="assets/digits.csv" download>下载 180 条教学演示数据</a>
+                </article>
+                <article class="lesson" id="digit-distance">
+                    <h2>03 如何计算相似性？</h2>
+                    <p>两张数字的 64 个特征对应同一位置的墨迹数量。相似的书写通常会在许多位置有相似的数值，因此可以使用欧氏距离。二维情况就是勾股定理，多维情况是逐维差值平方求和然后开根号。</p>
+                    <div class="formula">d²(x,y) = Σ (x[i] − y[i])²</div>
+                    <p>例：x=(1,2)，y=(4,6)。平方距离 = (1−4)²+(2−6)²=9+16=25，欧氏距离=5。对于比较远近，平方根单调递增，直接比较平方距离便可，少算开根号。</p>
+                    <div class="mini-lab">
+                        <h3>二维距离计算器</h3>
+                        <div class="four inputs"><label>x₁<input id="dist-x1" type="number"
+                                    value="1"></label><label>x₂<input id="dist-x2" type="number"
+                                    value="2"></label><label>y₁<input id="dist-y1" type="number"
+                                    value="4"></label><label>y₂<input id="dist-y2" type="number" value="6"></label>
+                        </div>
+                        <div id="dist-result" aria-live="polite"></div>
+                    </div>
+                    <pre><code>int distanceSquared(const int a[], const int b[]) {
+    int sum = 0;
+    for (int i = 0; i &lt; 64; ++i) {
+        int diff = a[i] - b[i];
+        sum += diff * diff;
+    }
+    return sum;
+}</code></pre>
+                    <p>本任务各特征范围一致（0–16），可直接计算平方距离。假如样本位置略有平移，距离也可能很大；因此距离不能完全反映人类看到的形状相似性。</p>
+                </article>
+                <article class="lesson" id="digit-knn">
+                    <h2>04 1-NN 与 KNN：让近邻投票</h2>
+                    <p>1-NN 就是 K=1：把新样本与每个训练样本算距离，找最小距离，预测为该训练样本所属类别。例如最相似的参考图标签为 7，便预测为 7。KNN 将最近 K
+                        个样本找出，选择票数最多的类别，从而减少某个异常参考样本的干扰。</p>
+                    <div class="knn-example">
+                        <div><b>查询样本 ?</b><span class="chip">五个最近样本</span></div>
+                        <div><span>2</span><small>距离 10</small></div>
+                        <div><span>3</span><small>距离 12</small></div>
+                        <div><span>2</span><small>距离 15</small></div>
+                        <div><span>2</span><small>距离 17</small></div>
+                        <div><span>3</span><small>距离 19</small></div>
+                    </div>
+                    <p>在示意例中，K=5 时类别 2 有 3 票，类别 3 有 2 票，预测 2。如果类别投票并列，在票数并列的类别中选择最近邻所属类别；距离并列时按样本原顺序，保证可复现。</p>
+                    <h3>算法分解</h3>
+                    <ol class="numbered">
+                        <li>对每个训练行计算平方距离，保存距离和训练样本下标。</li>
+                        <li>用排序或重复寻找最小值获得 K 个不同的最近样本。K 不得超过训练样本数量。</li>
+                        <li>使用 votes[10] 数组记录数字 0 至 9 的票数。</li>
+                        <li>找出最大票数，处理平局，输出预测值。</li>
+                    </ol>
+                    <p>若训练样本 M 个、特征 64 维，一次查询的距离计算 O(64M)。如果用简单选择排序，会引入 O(M²)，重复找 K 次最小值只需 O(KM)。K=1、3、5 小，数组算法完全足够。</p>
+                    <div class="callout"><b>K 不是越大越好。</b>太小容易受噪声样本影响，太大可能把不同类别“混”在一起。需要用独立验证集比较 K，而不是反复在最终测试集上挑选。</div>
+                </article>
+                <article class="lesson lab" id="digit-lab"><span class="lab-label">动手实验 · 真实手写样本</span>
+                    <h2>05 看见 KNN 如何做出预测</h2>
+                    <p>从 30 个真实查询样本中挑选一个，或改变 K 值；网站会逐一计算它与 150 个参考样本的平方距离，展示最近邻、投票与预测。查询样本不在参考池中。</p>
+                    <div class="controls"><label>查询样本<select id="digit-sample"></select></label><label>邻居数 K<select
+                                id="digit-k">
+                                <option>1</option>
+                                <option selected>3</option>
+                                <option>5</option>
+                            </select></label><button id="digit-random" class="button secondary">换一个样本</button><button
+                            id="digit-reveal" class="button primary">查看真实标签</button></div>
+                    <div class="digit-layout">
+                        <div class="query-panel"><b>待识别数字</b><canvas id="digit-query" class="digit-large" width="200"
+                                height="200"></canvas><span id="digit-actual">真实标签已隐藏</span></div>
+                        <div class="neighbors-panel"><b>按距离由近到远排列</b>
+                            <div id="digit-neighbors"></div>
+                            <div id="digit-votes" class="vote-bars"></div>
+                        </div>
+                    </div>
+                    <div id="digit-prediction" aria-live="polite"></div>
+                    <p class="caption">示例真实数据为 UCI optdigits 测试集的本地子集；此演示没有计算正式基准准确率。可尝试寻找一次错误预测并观察邻居形状。</p>
+                </article>
+                <article class="lesson" id="digit-eval">
+                    <h2>06 怎么判断识别程序是否有效？</h2>
+                    <p>训练集用于保存参考样本；验证集从原训练数据中划出，用来比较 K=1、3、5；测试集原样保留，用选定 K 进行一次最终评价。划分时固定随机种子或固定分割方法，并保存划分规则。</p>
+                    <p>准确率 = 正确数 / 总测试数 × 100%。若测试 100 个，预测正确 86 个，则准确率 86%。错误样本不仅要统计，也要分析。例如 8 与 3 的局部笔画可能相似。</p>
+                    <div class="two">
+                        <div>
+                            <h3>混淆矩阵示例（仅示意）</h3>
+                            <table class="confusion">
+                                <thead>
+                                    <tr>
+                                        <th>真实 \ 预测</th>
+                                        <th>0</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th>0</th>
+                                        <td class="diag">8</td>
+                                        <td>1</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <th>1</th>
+                                        <td>0</td>
+                                        <td class="diag">10</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <th>2</th>
+                                        <td>2</td>
+                                        <td>0</td>
+                                        <td class="diag">8</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <p>真实 0 有 10 个，8 个预测正确，1 个错成 1，1 个错成 2。示例共 30 个，主对角线合计 26，准确率 26/30≈86.7%。正式任务需要 10×10 的矩阵。
+                            </p>
+                            <pre><code>confusion[trueLabel][prediction]++;
+if (trueLabel == prediction)
+    ++correct;</code></pre>
+                        </div>
+                    </div>
+                    <p>本作业不要求达到某个识别率。重点在算法正确、划分规范，能从错误样本提出合理解释。更多分类算法如逻辑回归、决策树、支持向量机与神经网络可作为未来学习，不要求实现。</p>
+                </article>
+                <article class="lesson task" id="digit-requirements">
+                    <h2>07 项目任务与验收</h2>
+                    <div class="checklist" data-checkgroup="digit"><label><input type="checkbox">读取 UCI 数据及标签，显示一张手写样本（8
+                            分）</label><label><input type="checkbox">实现平方欧氏距离（7 分）</label><label><input
+                                type="checkbox">实现 1-NN（5 分）</label><label><input type="checkbox">实现 KNN，支持 K=1、3、5（10
+                            分）</label><label><input type="checkbox">输出准确率、10×10 混淆矩阵、错误样本（5 分）</label><label><input
+                                type="checkbox">人工构造小向量验证距离和投票</label><label><input type="checkbox">验证集比较
+                            K，独立测试集评价选定方案，分析至少 3 个错误或全部（若不足）</label></div>
+                    <p>拓展任务：MNIST、带权 KNN、其他距离、算法复杂度优化、自写数字识别或神经网络。</p><a class="button primary"
+                        href="#assessment">查看统一满分标准</a>
+                </article>
+            </section>
+
+            <section class="page" id="assessment" data-title="作业与验收" hidden>
+                <div class="chapter-head neutral"><span class="eyebrow">完整项目版 · 三人合作</span>
+                    <h1>作业要求、评分与答辩</h1>
+                    <p>四选一，3 人一组，1–2 周，课程总评占 20%。完成所有基本要求即可获得满分，自主探索完全选做。</p>
+                </div>
+                <article class="lesson">
+                    <h2>统一评分标准</h2>
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>考核内容</th>
+                                <th>分值</th>
+                                <th>满分条件</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>问题理解与数据表示</td>
+                                <td>15</td>
+                                <td>说明真实问题、数据来源、数组表示及建模</td>
+                            </tr>
+                            <tr>
+                                <td>基础功能与核心算法</td>
+                                <td>35</td>
+                                <td>实现所选项目全部必做功能，细分见各项目</td>
+                            </tr>
+                            <tr>
+                                <td>测试及实验分析</td>
+                                <td>20</td>
+                                <td>小数据测试 5，真实数据实验 10，解释分析 5</td>
+                            </tr>
+                            <tr>
+                                <td>项目报告与成果提交</td>
+                                <td>15</td>
+                                <td>材料完整真实，程序可运行，报告符合要求</td>
+                            </tr>
+                            <tr>
+                                <td>现场讲解及答辩</td>
+                                <td>15</td>
+                                <td>解释负责工作与关键算法，体现个人理解</td>
+                            </tr>
+                            <tr>
+                                <td><strong>合计</strong></td>
+                                <td><strong>100</strong></td>
+                                <td>基础要求全达成可获满分，不按名次评分</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>共同成果 85 分，个人答辩 15 分。不以代码行数、GUI、复杂程度、识别率高低、AI 使用与否或拓展任务作为额外满分门槛。开发以 C++17
+                        面向过程为主，核心算法自行实现；允许标准库，允许教师提供数据转换工具、格式说明与小测试样例。</p>
+                </article>
+                <article class="lesson">
+                    <h2>一周开发安排（可延至第二周）</h2>
+                    <div class="steps">
+                        <div><b>第 1–2 天</b>
+                            <p>选题、阅读基础、确定数组表示、输入输出与分工。</p>
+                        </div>
+                        <div><b>第 3–5 天</b>
+                            <p>分别完成主要函数、小数据测试、整合程序。</p>
+                        </div>
+                        <div><b>第 6–7 天</b>
+                            <p>真实数据实验、记录结果、整理报告、准备答辩。</p>
+                        </div>
+                        <div><b>第二周（如有）</b>
+                            <p>完善基础任务、补充分支测试、自主探索。</p>
+                        </div>
+                    </div>
+                    <p>建议三人分别负责数据读取与显示、核心算法、实验测试及集成，但每个人都要理解完整流程。不要到最后一天才合并代码。</p>
+                </article>
+                <article class="lesson">
+                    <h2>提交清单</h2>
+                    <div class="checklist" data-checkgroup="submit"><label><input type="checkbox">C++ 源代码、README
+                            编译运行说明（C++17）</label><label><input
+                                type="checkbox">必要样例数据与实际测试数据；公共大数据注明来源及路径</label><label><input type="checkbox">实验结果
+                            CSV、图像、路径图或结果表</label><label><input type="checkbox">每组一份项目报告（PDF），包含分工、来源与 AI
+                            使用说明</label><label><input type="checkbox">用另一台电脑或干净目录验证运行步骤</label></div>
+                    <pre><code>project/
+  src/             C++ 源文件
+  data/            必要数据
+  tests/           小样例与预期结果
+  results/         实验输出
+  README.md        编译、运行、操作说明
+  项目报告.pdf</code></pre>
+                    <p>具体提交日期与选题登记方式以教师课堂通知为准。网站清单为本浏览器中的本地自查记录，不上报成绩。</p>
+                </article>
+                <article class="lesson">
+                    <h2>报告模板与答辩</h2>
+                    <p>报告建议包括：项目背景和问题、数据来源及数组表示、问题分解、核心算法与代码解释、程序测试、真实数据实验结果、局限性及改进方向、三人分工、AI
+                        使用说明、参考资料。所有图表与数值应来自实际程序输出。</p><a class="button secondary" href="assets/report-template.md"
+                        download>下载报告撰写模板（Markdown）</a>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>答辩时间</th>
+                                <th>内容</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1 分钟</td>
+                                <td>背景与目标</td>
+                            </tr>
+                            <tr>
+                                <td>2 分钟</td>
+                                <td>数组表示与程序设计</td>
+                            </tr>
+                            <tr>
+                                <td>2 分钟</td>
+                                <td>核心算法原理</td>
+                            </tr>
+                            <tr>
+                                <td>2 分钟</td>
+                                <td>程序演示、真实实验结果</td>
+                            </tr>
+                            <tr>
+                                <td>3 分钟</td>
+                                <td>教师提问与个人答辩，三人均参与</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>可能的答辩问题：“为什么这样表示数据？”“这个循环是否可能越界？”“为什么 BFS 是最短路径？”“如何保证 KNN 没有测试数据泄漏？”“实验结果和手算不一致时，你如何定位问题？”</p>
+                </article>
+            </section>
+
+            <section class="page" id="resources" data-title="数据与资源" hidden>
+                <div class="chapter-head neutral"><span class="eyebrow">学习资料</span>
+                    <h1>数据、样例与参考资料</h1>
+                    <p>使用真实数据完成项目，用小型教学数据验证程序。以下明确区分两者。</p>
+                </div>
+                <article class="lesson">
+                    <h2>猫语分析</h2>
+                    <p><a href="https://zenodo.org/records/4008297" target="_blank" rel="noopener">CatMeows 原始数据集</a> ·
+                        Luca Andrea Ludovico 等，CatMeows: A Publicly-Available Dataset of Cat Vocalizations，DOI
+                        10.5281/zenodo.4008297。请按发布说明署名，用于科研和非商业教学。</p>
+                    <div class="inline"><a class="button secondary" href="assets/cat_sample.txt" download>真实 AudioTXT
+                            样本</a><a class="button secondary" href="assets/cat_sample.wav" download>重建 WAV 样本</a></div>
+                    <p>课程已有 440 段原数据的统计报告，本网站只包含教师已提供的一段采样，不包含完整批量转换文件。完整数据从官方获取，转换工具或统一后的数据以课堂通知为准。</p>
+                </article>
+                <article class="lesson">
+                    <h2>最短路径规划</h2>
+                    <p>先用 <a href="#path/lab">地图编辑与搜索实验</a> 创建小测试图并下载，再根据校园、教学楼或仓库的真实平面图自行简化。不要把示意地图当成实测地图。</p><a
+                        class="button secondary" href="assets/map-example.txt" download>小地图 TXT 示例</a>
+                </article>
+                <article class="lesson">
+                    <h2>数字图像分析</h2>
+                    <p><a href="https://netpbm.sourceforge.net/doc/pgm.html" target="_blank" rel="noopener">PGM
+                            文件格式说明</a> · <a href="https://www.irfanview.com/" target="_blank" rel="noopener">IrfanView
+                            图像查看器</a>。</p>
+                    <div class="inline"><a class="button secondary" href="assets/photo.pgm" download>真实照片 P2</a><a
+                            class="button secondary" href="assets/impulse_5x5.pgm" download>脉冲测试图</a><a
+                            class="button secondary" href="assets/step_edge.pgm" download>阶跃边缘图</a><a
+                            class="button secondary" href="assets/noise_64.pgm" download>合成噪声图</a><a
+                            class="button secondary" href="assets/clean_64.pgm" download>合成干净图</a></div>
+                    <p>建筑照片：danielbuechele，<a href="https://www.flickr.com/photos/danielbuechele/6061409035/"
+                            target="_blank" rel="noopener">原作品</a>，<a
+                            href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY
+                            2.0</a>，来源为 sklearn 随附示例照片；已缩放、转换灰度。其余 PGM 小图为教师以前制作的合成校验样例（部分文件有 PGM
+                        注释）。基础任务要求至少两张真实照片，另一张请自行采集。</p>
+                </article>
+                <article class="lesson">
+                    <h2>手写数字识别</h2>
+                    <p><a href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+                            target="_blank" rel="noopener">UCI Optical Recognition of Handwritten Digits</a>（原始数据及说明）。<a
+                            href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+                            target="_blank" rel="noopener">sklearn digits 数据说明</a>。原始训练文件 optdigits.tra、原始测试文件
+                        optdigits.tes。</p><a class="button secondary" href="assets/digits.csv" download>180
+                        条真实样本教学子集</a>
+                    <p>本地生成的演示子集包含参考池 150 行、查询池 30 行（顺序固定），仅用于理解数据和 KNN，不替代官方训练、验证、测试集。正式任务不要求安装 Python 或 sklearn，使用 C++
+                        读官方文本 CSV 即可。</p>
+                </article>
+                <article class="lesson">
+                    <h2>考试与课程材料</h2>
+                    <p>发布的正式说明书与提交报告模板由教师发放；本网站课程任务与其一致。网页示例为知识解释和实验工具，没有提供四个完整作业的答案。</p><a class="button secondary"
+                        href="assets/report-template.md" download>报告撰写模板</a><a class="button primary"
+                        href="#assessment">查看验收</a>
+                </article>
+            </section>
+            <footer><strong>计算思维与 C++ 程序设计综合实践</strong><span>真实世界问题 · 真实数据 · 程序实践 · 人工智能</span></footer>
+        </main>
+    </div>
+    <script src="assets/samples.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
